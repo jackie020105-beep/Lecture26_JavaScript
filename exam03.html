@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 사용자가 정수를 하나 입력하면 그 정수가 짝수, 홀수 판단하여 출력하는 코드를 작성
+        let num = prompt('정수를 입력')
+        console.log(num, typeof num)
+        num = Number(num)
+        console.log(num, typeof num)
+
+        if(num%2 == 0) {
+            console.log(num + ' :짝수 1')
+        }
+        else {
+            console.log(num + ' :홀수 1')
+        }
+
+        switch(num % 2) {
+            case 0 : console.log(num + ' :짝수 2')
+            break
+            default : console.log(num + ' :홀수 2')
+        }
+
+        // 조건 ? 참일때 실행 : 거짓일때 실행
+        let msg = num%2 == 0 ? '짝수 3' : '홀수 3'
+        console.log(num +' :'+ msg)
+        // backtick 연산자: (``(Shift~표시))으로 감싸고 ${변수} 써주면 + 연산자 필요 없음
+        console.log(`${num} :${msg}`)
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
