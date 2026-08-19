@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        start()
+        function start(){
+            let input  = prompt("숫자를 입력하세요")
+            let maxNumber = parseInt(input)
+
+            document.write('결과');
+            
+            for(let i = 1; i <= maxNumber; i++){
+                let word = checkNumber(i);
+                document.write(word + "<br>");
+            }
+        }
+
+        function checkNumber(num){
+            let zzakCount = ThreeSixNine(num);
+            let isTen = Ten(num);
+
+            if(isTen === true){
+                return ThreeSixNine_Plus_Ten(num, zzakCount);
+            }else if (zzakCount > 0){
+                let result = "";
+                for(let j = 0; j < zzakCount; j++){
+                    result = result + "짝";
+                }
+                return result;
+            }else{
+                return num.toString();
+            }
+        }
+
+        function ThreeSixNine(num) {
+            let text = num.toString();
+            let count = 0;
+
+            for(let i = 0; i < text.length; i++){
+                if(text[i] === '3' || text[i] === '6' || text[i] === '9'){
+                    count = count + 1;
+                }
+            }
+            return count;
+        }
+
+        function Ten(num){
+            if (num % 10 === 0){
+                return true;
+            }else{
+                return false;
+            }
+        }
+        function ThreeSixNine_Plus_Ten(num, zzakCount){
+            let tens = Math.floor(num / 10);
+
+            let bbo = "";
+            for(let j = 0; j < tens; j++){
+                bbo = bbo + "뽀";
+            }
+            let zzak = "";
+            for(let j = 0; j < zzakCount; j++){
+                zzak = zzak + "짝";
+            }
+
+            return bbo + zzak + "숑";
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
